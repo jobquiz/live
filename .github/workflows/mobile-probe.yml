@@ -1,0 +1,76 @@
+name: Virtual mobile browser probe
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install Appium client
+        run: python -m pip install 'Appium-Python-Client>=4,<5'
+      - name: Probe one virtual Samsung device
+        env:
+          LT_USERNAME: ${{ secrets.LT_USERNAME }}
+          LT_ACCESS_KEY: ${{ secrets.LT_ACCESS_KEY }}
+        run: |
+          python - <<'PY'
+          import os, re, sys, time
+          from urllib.parse import quote
+          from appium import webdriver
+          from appium.options.common import AppiumOptions
+          from selenium.webdriver.support.ui import WebDriverWait
+
+          username = os.environ.get('LT_USERNAME', '')
+          key = os.environ.get('LT_ACCESS_KEY', '')
+          if not username or not key:
+              print('Missing LambdaTest repository secrets.')
+              sys.exit(1)
+          options = AppiumOptions()
+          options.set_capability('platformName', 'Android')
+          options.set_capability('browserName', 'Chrome')
+          options.set_capability('appium:automationName', 'UiAutomator2')
+          options.set_capability('lt:options', {
+              'deviceName': 'Galaxy Tab S12+',
+              'platformVersion': '17.0',
+              'isRealMobile': False,
+              'build': 'Virtual mobile compatibility probe',
+              'name': 'Samsung Galaxy Tab S12+ Chrome',
+              'newCommandTimeout': 300,
+          })
+          endpoint = f'https://{quote(username, safe="")}:{quote(key, safe="")}@mobile-hub.lambdatest.com/wd/hub'
+          driver = None
+          try:
+              print('Requesting virtual Samsung Galaxy Tab S12+, Android 17.0, Chrome.')
+              driver = webdriver.Remote(command_executor=endpoint, options=options)
+              driver.set_page_load_timeout(90)
+              driver.get('https://jobquiz.github.io/live/')
+              WebDriverWait(driver, 60).until(lambda d: d.execute_script('return document.readyState') == 'complete')
+              print('Page load complete; keeping the session open for at least 180 seconds.')
+              end = time.monotonic() + 180
+              while time.monotonic() < end:
+                  time.sleep(min(30, max(0, end - time.monotonic())))
+                  driver.execute_script('return document.readyState')
+              print('Completed the three-minute observation.')
+          except Exception as exc:
+              message = str(exc).replace(endpoint, '[endpoint]')
+              for secret in (username, key, quote(username, safe=''), quote(key, safe='')):
+                  if secret:
+                      message = message.replace(secret, '[redacted]')
+              message = re.sub(r'https?://\S+', '[endpoint]', message)
+              print('Probe failed:', type(exc).__name__, message[:500])
+              sys.exit(1)
+          finally:
+              if driver is not None:
+                  try:
+                      driver.quit()
+                  except Exception:
+                      pass
+          PY
