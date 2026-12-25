@@ -1,13 +1,13 @@
 {
-  "next_index": 4,
-  "last_attempted_index": 3,
+  "next_index": 5,
+  "last_attempted_index": 4,
   "last_attempted": {
     "platform": "Android",
     "brand": "Samsung",
     "browser": "Google Chrome",
-    "model": "Galaxy A36",
+    "model": "Galaxy A35",
     "version": "17.0"
   },
-  "updated_at_utc": "2026-12-25T14:33:41.896633+00:00",
-  "run_id": "51800364203"
+  "updated_at_utc": "2026-12-25T20:04:50.985578+00:00",
+  "run_id": "51840715787"
 }
