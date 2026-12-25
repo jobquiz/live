@@ -38,17 +38,17 @@ jobs:
           options.set_capability('browserName', 'Chrome')
           options.set_capability('appium:automationName', 'UiAutomator2')
           options.set_capability('lt:options', {
-              'deviceName': 'Galaxy Tab S12+',
-              'platformVersion': '17.0',
+              'deviceName': 'Galaxy S23 Plus',
+              'platformVersion': '13.0',
               'isRealMobile': False,
               'build': 'Virtual mobile compatibility probe',
-              'name': 'Samsung Galaxy Tab S12+ Chrome',
+              'name': 'Samsung Galaxy S23 Plus Chrome',
               'newCommandTimeout': 300,
           })
           endpoint = f'https://{quote(username, safe="")}:{quote(key, safe="")}@mobile-hub.lambdatest.com/wd/hub'
           driver = None
           try:
-              print('Requesting virtual Samsung Galaxy Tab S12+, Android 17.0, Chrome.')
+              print('Requesting virtual Samsung Galaxy S23 Plus, Android 13.0, Chrome.')
               driver = webdriver.Remote(command_executor=endpoint, options=options)
               driver.set_page_load_timeout(90)
               driver.get('https://jobquiz.github.io/live/')
