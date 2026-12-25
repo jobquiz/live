@@ -1,0 +1,13 @@
+{
+  "next_index": 1,
+  "last_attempted_index": 0,
+  "last_attempted": {
+    "platform": "Android",
+    "brand": "Samsung",
+    "browser": "Google Chrome",
+    "model": "Galaxy Tab S12+",
+    "version": "17.0"
+  },
+  "updated_at_utc": "2026-12-25T06:48:41.641971+00:00",
+  "run_id": "51742263411"
+}
