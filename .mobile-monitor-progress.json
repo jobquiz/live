@@ -1,13 +1,13 @@
 {
-  "next_index": 9,
-  "last_attempted_index": 8,
+  "next_index": 10,
+  "last_attempted_index": 9,
   "last_attempted": {
     "platform": "Android",
     "brand": "Samsung",
     "browser": "Google Chrome",
-    "model": "Galaxy S26",
+    "model": "Galaxy S25 Ultra",
     "version": "16.0"
   },
-  "updated_at_utc": "2026-12-26T16:39:21.713344+00:00",
-  "run_id": "51976679614"
+  "updated_at_utc": "2026-12-26T20:27:31.135799+00:00",
+  "run_id": "52004105261"
 }
