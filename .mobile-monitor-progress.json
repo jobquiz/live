@@ -1,13 +1,13 @@
 {
-  "next_index": 6,
-  "last_attempted_index": 5,
+  "next_index": 7,
+  "last_attempted_index": 6,
   "last_attempted": {
     "platform": "Android",
     "brand": "Samsung",
     "browser": "Google Chrome",
-    "model": "Galaxy A34",
-    "version": "17.0"
+    "model": "Galaxy S26 Ultra",
+    "version": "16.0"
   },
-  "updated_at_utc": "2026-12-25T23:53:20.281185+00:00",
-  "run_id": "51867013899"
+  "updated_at_utc": "2026-12-26T03:43:29.095150+00:00",
+  "run_id": "51892032796"
 }
