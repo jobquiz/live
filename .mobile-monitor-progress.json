@@ -1,13 +1,13 @@
 {
-  "next_index": 12,
-  "last_attempted_index": 11,
+  "next_index": 13,
+  "last_attempted_index": 12,
   "last_attempted": {
     "platform": "Android",
     "brand": "Samsung",
     "browser": "Google Chrome",
-    "model": "Galaxy S25",
+    "model": "Galaxy Tab S11",
     "version": "16.0"
   },
-  "updated_at_utc": "2026-12-27T03:16:45.107780+00:00",
-  "run_id": "52049452982"
+  "updated_at_utc": "2026-12-27T10:28:50.143130+00:00",
+  "run_id": "52094981544"
 }
