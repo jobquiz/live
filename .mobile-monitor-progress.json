@@ -1,13 +1,13 @@
 {
-  "next_index": 16,
-  "last_attempted_index": 15,
+  "next_index": 17,
+  "last_attempted_index": 16,
   "last_attempted": {
     "platform": "Android",
     "brand": "Samsung",
     "browser": "Google Chrome",
-    "model": "Galaxy A16",
+    "model": "Galaxy S22 Ultra 5G",
     "version": "16.0"
   },
-  "updated_at_utc": "2026-12-28T01:27:04.710692+00:00",
-  "run_id": "52202246964"
+  "updated_at_utc": "2026-12-28T08:36:39.095520+00:00",
+  "run_id": "52258085602"
 }
