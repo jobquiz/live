@@ -1,13 +1,13 @@
 {
-  "next_index": 25,
-  "last_attempted_index": 24,
+  "next_index": 26,
+  "last_attempted_index": 25,
   "last_attempted": {
     "platform": "Android",
     "brand": "Samsung",
     "browser": "Google Chrome",
-    "model": "Galaxy S24",
-    "version": "15.0"
+    "model": "Galaxy A32",
+    "version": "14.0"
   },
-  "updated_at_utc": "2026-12-30T17:59:21.882982+00:00",
-  "run_id": "52807992313"
+  "updated_at_utc": "2026-12-30T23:27:06.394895+00:00",
+  "run_id": "52861882527"
 }
