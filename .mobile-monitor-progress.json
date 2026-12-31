@@ -1,13 +1,13 @@
 {
-  "next_index": 27,
-  "last_attempted_index": 26,
+  "next_index": 28,
+  "last_attempted_index": 27,
   "last_attempted": {
     "platform": "Android",
     "brand": "Samsung",
     "browser": "Google Chrome",
     "model": "Galaxy A53 5G",
-    "version": "15.0"
+    "version": "14.0"
   },
-  "updated_at_utc": "2026-12-31T03:48:27.939445+00:00",
-  "run_id": "52896497483"
+  "updated_at_utc": "2026-12-31T11:40:10.593672+00:00",
+  "run_id": "52957976981"
 }
